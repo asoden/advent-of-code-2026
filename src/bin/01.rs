@@ -15,7 +15,7 @@ fn parse(input: &str) -> HashMap<u64, u64> {
 pub fn part_one(input: &str) -> Option<u64> {
     let gizmos = parse(input);
     let mut gizmos: Vec<_> = gizmos.into_iter().collect();
-    gizmos.sort_by_key(|&(_, value)| value);
+    gizmos.sort_unstable_by_key(|&(_, value)| value);
 
     gizmos
         .into_iter()
@@ -28,7 +28,7 @@ pub fn part_one(input: &str) -> Option<u64> {
 pub fn part_two(input: &str) -> Option<u64> {
     let gizmos = parse(input);
     let mut gizmos: Vec<_> = gizmos.into_iter().collect();
-    gizmos.sort_by_key(|&(_, value)| value);
+    gizmos.sort_unstable_by_key(|&(_, value)| value);
 
     gizmos
         .into_iter()
