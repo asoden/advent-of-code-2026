@@ -17,12 +17,14 @@ pub fn part_one(input: &str) -> Option<u64> {
     let mut gizmos: Vec<_> = gizmos.into_iter().collect();
     gizmos.sort_unstable_by_key(|&(_, value)| value);
 
-    gizmos
-        .into_iter()
-        .rev()
-        .take(3)
-        .map(|(key, _)| key)
-        .reduce(|acc, x| x * acc)
+    Some(
+        gizmos
+            .into_iter()
+            .rev()
+            .take(3)
+            .map(|(key, _)| key)
+            .product(),
+    )
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
@@ -30,11 +32,7 @@ pub fn part_two(input: &str) -> Option<u64> {
     let mut gizmos: Vec<_> = gizmos.into_iter().collect();
     gizmos.sort_unstable_by_key(|&(_, value)| value);
 
-    gizmos
-        .into_iter()
-        .take(3)
-        .map(|(key, _)| key)
-        .reduce(|acc, x| x * acc)
+    Some(gizmos.into_iter().take(3).map(|(key, _)| key).product())
 }
 
 #[cfg(test)]
