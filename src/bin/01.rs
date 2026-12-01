@@ -22,7 +22,7 @@ pub fn part_one(input: &str) -> Option<u64> {
         .rev()
         .take(3)
         .map(|(key, _)| key)
-        .reduce(|x, acc| x * acc)
+        .reduce(|acc, x| x * acc)
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
@@ -34,7 +34,7 @@ pub fn part_two(input: &str) -> Option<u64> {
         .into_iter()
         .take(3)
         .map(|(key, _)| key)
-        .reduce(|x, acc| x * acc)
+        .reduce(|acc, x| x * acc)
 }
 
 #[cfg(test)]
