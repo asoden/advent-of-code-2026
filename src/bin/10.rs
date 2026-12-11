@@ -1,6 +1,6 @@
 advent_of_code::solution!(10);
 
-use pathfinding::prelude::dijkstra;
+use pathfinding::{directed::astar::astar, prelude::dijkstra};
 use rayon::prelude::*;
 
 fn parse(input: &str) -> Vec<Vec<Vec<u8>>> {
@@ -93,6 +93,24 @@ fn find_starts(grid: &[Vec<u8>]) -> Vec<(i32, i32)> {
     starts
 }
 
+fn find_shelters(grid: &[Vec<u8>]) -> Vec<(i32, i32)> {
+    let mut shelters = Vec::new();
+
+    for (y, row) in grid.iter().enumerate() {
+        for (x, &cell) in row.iter().enumerate() {
+            if cell == b'S' {
+                shelters.push((x as i32, y as i32));
+            }
+        }
+    }
+
+    shelters
+}
+
+fn taxicab_distance(p1: (i32, i32), p2: (i32, i32)) -> u32 {
+    p1.0.abs_diff(p2.0) + p1.1.abs_diff(p2.1)
+}
+
 pub fn part_one(input: &str) -> Option<u64> {
     let maps = parse(input);
 
@@ -122,9 +140,18 @@ pub fn part_two(input: &str) -> Option<u64> {
     Some(
         maps.into_par_iter()
             .map(|grid| {
-                dijkstra(
+                let shelters = find_shelters(&grid);
+                astar(
                     &find_starts(&grid),
                     |state| find_broadcast_successors(state, &grid),
+                    |bot_positions| {
+                        bot_positions
+                            .iter()
+                            .zip(shelters.iter())
+                            .map(|(bot, shelter)| taxicab_distance(*bot, *shelter))
+                            .max()
+                            .unwrap()
+                    },
                     |bot_positions| {
                         bot_positions
                             .iter()
